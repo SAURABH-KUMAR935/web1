@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swarna Tech Info</title>
+<style>
+  /* --- Color palette --- */
+  :root {
+    --nav-black: #0b0b0b;
+    --nav-white: #ffffff;
+    --body-bg: #ffffff;
+    --footer-lake: #4fb0e6;
+    --calc-body: #445566;
+    --calc-btn: #2e3b4e;
+    --calc-op: #f4b942;
+    --calc-eq: #ef5350;
+    --calc-text: #fff;
+    --calc-display: #dde3eb;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--body-bg);
+    color: #222;
+  }
+
+  /* --- Navbar --- */
+  header {
+    display: flex;
+    width: 100%;
+  }
+  .nav-left {
+    background: var(--nav-black);
+    color: var(--nav-white);
+    flex: 0 0 95%;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .nav-right {
+    background: var(--nav-white);
+    flex: 0 0 5%;
+  }
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 1rem;
+  }
+  .nav-links a.active,
+  .nav-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* --- Layout --- */
+  main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+  }
+
+  section {
+    display: none;
+  }
+
+  section.active {
+    display: block;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* --- Calculator --- */
+  .calc-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--calc-body);
+    padding: 1rem;
+    border-radius: 20px;
+    width: 260px;
+    margin: 1rem auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  .display {
+    background: var(--calc-display);
+    border-radius: 10px;
+    text-align: right;
+    padding: 0.6rem;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    width: 100%;
+    color: #111;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .key {
+    background: var(--calc-btn);
+    color: var(--calc-text);
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .key:hover { opacity: 0.9; }
+  .key.op { background: var(--calc-op); color: #000; font-weight: 700; }
+  .key.eq { background: var(--calc-eq); }
+  .key.clear { background: #bdbdbd; color: #000; }
+
+  /* --- Converter --- */
+  .converter {
+    margin-top: 1rem;
+    background: #f8f8f8;
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .converter input {
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 120px;
+    text-align: right;
+  }
+
+  /* --- Guess Game --- */
+  .guess-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 6px 18px rgba(15,15,15,0.1);
+  }
+  .guess-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .guess-controls input {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100px;
+  }
+  .guess-log {
+    margin-top: 0.8rem;
+    background: #fbfbfb;
+    border-radius: 8px;
+    padding: 0.6rem;
+    min-height: 80px;
+    max-height: 180px;
+    overflow: auto;
+    border: 1px solid #eee;
+  }
+
+  /* --- Footer --- */
+  footer {
+    background: var(--footer-lake);
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav-left">
+      <div><strong>Swarna Tech Info</strong></div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-target="home">Home</a>
+        <a href="#" class="nav-link" data-target="calculator">Calculator</a>
+        <a href="#" class="nav-link" data-target="guess">Guess Game</a>
+      </div>
+    </div>
+    <div class="nav-right"></div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="active">
+      <h2>Welcome to Swarna Tech Info</h2>
+      <p>Use our handy tools below:</p>
+      <ul>
+        <li>Basic calculator</li>
+        <li>₹ → $ Converter</li>
+        <li>Guess the number game</li>
+      </ul>
+      <a href="#" class="btn" data-target="calculator">Try Calculator</a>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator">
+      <h2>Calculator</h2>
+      <div class="calc-wrapper">
+        <div id="display" class="display">0</div>
+        <div class="keys">
+          <div class="key">7</div>
+          <div class="key">8</div>
+          <div class="key">9</div>
+          <div class="key op">÷</div>
+
+          <div class="key">4</div>
+          <div class="key">5</div>
+          <div class="key">6</div>
+          <div class="key op">×</div>
+
+          <div class="key">1</div>
+          <div class="key">2</div>
+          <div class="key">3</div>
+          <div class="key op">−</div>
+
+          <div class="key">0</div>
+          <div class="key">.</div>
+          <div class="key eq">=</div>
+          <div class="key op">+</div>
+
+          <div class="key clear" style="grid-column: span 2;">C</div>
+          <div class="key clear" style="grid-column: span 2;">⌫</div>
+        </div>
+      </div>
+
+      <div class="converter">
+        <h3>₹ Rupee → $ Dollar Converter</h3>
+        <input type="number" id="inrInput" placeholder="Rupees" />
+        <button class="btn" id="convertBtn">Convert</button>
+        <p id="result"></p>
+      </div>
+    </section>
+
+    <!-- Guess Game -->
+    <section id="guess">
+      <div class="guess-card">
+        <h2>Guess the Number</h2>
+        <p>I have picked a number between <strong>1</strong> and <strong>100</strong>. Try to guess it!</p>
+        <div class="guess-controls">
+          <input type="number" id="guessInput" min="1" max="100" placeholder="Your guess" />
+          <button class="btn" id="guessBtn">Guess</button>
+          <button class="btn" id="newGameBtn" style="background:#2b6ea3;">New Game</button>
+        </div>
+        <div class="guess-log" id="guessLog"></div>
+        <p>Attempts: <span id="attempts">0</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Swarna Tech Info — Simple tools, quick and easy.
+  </footer>
+
+<script>
+  // Navigation
+  const links = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section");
+  links.forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const target = link.dataset.target;
+      sections.forEach(s => s.classList.remove("active"));
+      document.getElementById(target).classList.add("active");
+      links.forEach(l => l.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Calculator Logic
+  const display = document.getElementById("display");
+  let current = "";
+
+  function updateDisplay() {
+    display.textContent = current || "0";
+  }
+
+  document.querySelectorAll(".key").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.textContent.trim();
+      if (val === "C") {
+        current = "";
+      } else if (val === "⌫") {
+        current = current.slice(0, -1);
+      } else if (val === "=") {
+        try {
+          current = eval(
+            current.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-")
+          ).toString();
+        } catch {
+          current = "Err";
+        }
+      } else {
+        current += val;
+      }
+      updateDisplay();
+    });
+  });
+
+  // Rupee to Dollar Converter
+  document.getElementById("convertBtn").addEventListener("click", () => {
+    const inr = parseFloat(document.getElementById("inrInput").value);
+    if (!inr || inr <= 0) {
+      document.getElementById("result").textContent = "Enter a valid amount.";
+      return;
+    }
+    const rate = 0.012; // approx 1₹ = $0.012
+    const usd = (inr * rate).toFixed(2);
+    document.getElementById("result").textContent = `≈ $${usd}`;
+  });
+
+  // Guess Game Logic
+  let secret = Math.floor(Math.random() * 100) + 1;
+  let attempts = 0;
+  const guessBtn = document.getElementById("guessBtn");
+  const newBtn = document.getElementById("newGameBtn");
+  const input = document.getElementById("guessInput");
+  const log = document.getElementById("guessLog");
+  const attemptsEl = document.getElementById("attempts");
+
+  function logMsg(msg) {
+    const d = document.createElement("div");
+    d.textContent = msg;
+    log.prepend(d);
+  }
+
+  function resetGame() {
+    secret = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    attemptsEl.textContent = attempts;
+    log.textContent = "";
+    input.value = "";
+    logMsg("New game started! Guess 1–100.");
+  }
+
+  guessBtn.addEventListener("click", () => {
+    const val = Number(input.value);
+    if (val < 1 || val > 100 || isNaN(val)) {
+      logMsg("Enter a valid number (1–100).");
+      return;
+    }
+    attempts++;
+    attemptsEl.textContent = attempts;
+    if (val === secret) {
+      logMsg(`🎉 Correct! ${val} was the number.`);
+    } else if (val < secret) {
+      logMsg(`${val} is too low.`);
+    } else {
+      logMsg(`${val} is too high.`);
+    }
+  });
+  newBtn.addEventListener("click", resetGame);
+  resetGame();
+</script>
+</body>
+</html>
